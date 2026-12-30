@@ -15,7 +15,7 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <quarkus.platform.version>3.33.2</quarkus.platform.version>
+    <quarkus.platform.version>4.0.2.1</quarkus.platform.version>
     <archunit.version>1.5.1</archunit.version>
     <assertj.version>3.27.7</assertj.version>
     <wiremock.version>3.13.3</wiremock.version>
