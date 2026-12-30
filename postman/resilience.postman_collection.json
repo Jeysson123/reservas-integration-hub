@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Reservas Integration Hub - resilience",
+    "description": "Before running it, stop API2 and make API3 answer garbage (see the README).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Token for teller",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('tellerToken', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"teller\",\n  \"password\": \"{{tellerPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{offersUrl}}/api/v1/auth/token"
+      }
+    },
+    {
+      "name": "API1 wins although API2 is down and API3 is broken",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('API1 wins', () => pm.expect(pm.response.json().bestOffer.provider).to.eql('API1'));",
+              "pm.test('Amount is the highest', () => pm.expect(pm.response.json().bestOffer.convertedAmount).to.eql(62100));",
+              "pm.test('API2 is reported as failed', () => pm.expect(pm.response.json().failedProviders.some(f => f.provider === 'API2')).to.eql(true));",
+              "pm.test('API3 is reported as invalid', () => pm.expect(pm.response.json().failedProviders.find(f => f.provider === 'API3').reason).to.eql('INVALID_RESPONSE'));",
+              "pm.test('Answers within the deadline', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{tellerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceCurrency\": \"USD\",\n  \"targetCurrency\": \"DOP\",\n  \"amount\": 1000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{offersUrl}}/api/v1/offers/best"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "offersUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "api1Url",
+      "value": "http://localhost:8081/api1"
+    },
+    {
+      "key": "api2Url",
+      "value": "http://localhost:8082/api2"
+    },
+    {
+      "key": "api3Url",
+      "value": "http://localhost:8083/api3"
+    },
+    {
+      "key": "api1Password",
+      "value": "api1-demo"
+    },
+    {
+      "key": "api2Password",
+      "value": "api2-demo"
+    },
+    {
+      "key": "api3Password",
+      "value": "api3-demo"
+    },
+    {
+      "key": "partnerPassword",
+      "value": "partner-demo"
+    },
+    {
+      "key": "tellerPassword",
+      "value": "teller-demo"
+    },
+    {
+      "key": "guestPassword",
+      "value": "guest-demo"
+    },
+    {
+      "key": "tellerToken",
+      "value": ""
+    },
+    {
+      "key": "guestToken",
+      "value": ""
+    }
+  ]
+}

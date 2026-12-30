@@ -1,0 +1,67 @@
+# The default values are demo credentials, so the project runs with no setup.
+# To change them, copy .env.example to .env.
+name: reservas-integration-hub
+
+x-hardening: &hardening
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-simulator: &simulator
+  <<: *hardening
+  image: reservas-integration-hub/provider-simulator
+  build:
+    context: .
+    args: { MODULE: provider-simulator, PORT: "8081" }
+
+x-simulator-env: &simulator-env
+  API1_PASSWORD: ${API1_PASSWORD:-api1-demo}
+  API2_PASSWORD: ${API2_PASSWORD:-api2-demo}
+  API3_PASSWORD: ${API3_PASSWORD:-api3-demo}
+  PARTNER_PASSWORD: ${PARTNER_PASSWORD:-partner-demo}
+
+services:
+  api1:
+    <<: *simulator
+    environment:
+      <<: *simulator-env
+      SIMULATOR_SERVED: api1
+      SIMULATOR_APIS_API1_FAULT: ${API1_FAULT:-NONE}
+    ports: ["127.0.0.1:8081:8081"]
+
+  api2:
+    <<: *simulator
+    environment:
+      <<: *simulator-env
+      SIMULATOR_SERVED: api2
+      SIMULATOR_APIS_API2_FAULT: ${API2_FAULT:-NONE}
+    ports: ["127.0.0.1:8082:8081"]
+
+  api3:
+    <<: *simulator
+    environment:
+      <<: *simulator-env
+      SIMULATOR_SERVED: api3
+      SIMULATOR_APIS_API3_FAULT: ${API3_FAULT:-NONE}
+    ports: ["127.0.0.1:8083:8081"]
+
+  # Does not wait for the providers: it has to work without them.
+  offers-api:
+    <<: *hardening
+    image: reservas-integration-hub/offers-api
+    build:
+      context: .
+      args: { MODULE: offers-api, PORT: "8080" }
+    environment:
+      API1_URL: http://api1:8081/api1
+      API2_URL: http://api2:8081/api2
+      API3_URL: http://api3:8081/api3
+      API1_PASSWORD: ${API1_PASSWORD:-api1-demo}
+      API2_PASSWORD: ${API2_PASSWORD:-api2-demo}
+      API3_PASSWORD: ${API3_PASSWORD:-api3-demo}
+      JWT_SECRET: ${JWT_SECRET:-demo-secret-change-me-0123456789-abcdefghijklmno}
+      TELLER_PASSWORD: ${TELLER_PASSWORD:-teller-demo}
+      GUEST_PASSWORD: ${GUEST_PASSWORD:-guest-demo}
+    ports: ["127.0.0.1:8080:8080"]
