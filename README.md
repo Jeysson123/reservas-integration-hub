@@ -3,9 +3,26 @@
 Asks several exchange rate APIs for the same remittance at the same time and returns the offer that
 delivers the most money. It keeps working when some of them are down or answer garbage.
 
-Java 21 · Quarkus 3.33 LTS · Docker · GitHub Actions
+[![CI/CD](https://github.com/Jeysson123/reservas-integration-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/Jeysson123/reservas-integration-hub/actions/workflows/ci.yml)
+![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Quarkus 3.33.2 LTS](https://img.shields.io/badge/Quarkus-3.33.2%20LTS-4695EB?logo=quarkus&logoColor=white)
+![Maven 3.9.11](https://img.shields.io/badge/Maven-3.9.11-C71A36?logo=apachemaven&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
 > Technical test. Not an official Banreservas product.
+
+## Technologies
+
+| Area | Technology |
+|---|---|
+| Language | Java 21 (virtual threads) |
+| Framework | Quarkus 3.33.2 LTS: REST, REST Client, Jackson, JAXB, Hibernate Validator |
+| Security | SmallRye JWT (HS256), HTTP Basic, role-based access |
+| Resilience | SmallRye Fault Tolerance (circuit breaker) |
+| API docs and health | SmallRye OpenAPI, SmallRye Health |
+| Tests | JUnit, REST Assured, AssertJ 3.27.7, WireMock 3.13.3, ArchUnit 1.5.1, Newman 6 |
+| Quality | JaCoCo 0.8.16, Spotless 3.12.0 (Google Java Style), CodeQL, Dependabot |
+| Build and delivery | Maven 3.9.11, Docker Compose, GitHub Actions, GitHub Container Registry |
 
 ## Run it
 
