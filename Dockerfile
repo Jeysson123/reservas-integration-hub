@@ -10,7 +10,7 @@ COPY ${MODULE}/src ${MODULE}/src
 RUN --mount=type=cache,target=/root/.m2,sharing=locked \
     mvn -B -ntp -pl ${MODULE} package -DskipTests -Dspotless.check.skip -Djacoco.skip
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 ARG MODULE
 ARG PORT
 RUN addgroup -S app && adduser -S -G app app
