@@ -1,5 +1,5 @@
 # One Dockerfile for both modules: docker build --build-arg MODULE=offers-api --build-arg PORT=8080 .
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 ARG MODULE
 WORKDIR /src
 COPY pom.xml .
