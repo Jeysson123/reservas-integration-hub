@@ -46,6 +46,10 @@ Each HTTP call gives up at 1.5 seconds, so it normally ends by itself first.
 slowing down every request. A retry would add waiting time, and the other providers already cover the failure.
 A pair the provider does not trade is not counted as a failure.
 
+**Provider addresses are looked up without blocking, and remembered for 2 seconds.** With the default resolver,
+the lookup of a provider that is down takes seconds and holds back the calls to the healthy ones. The short
+memory matters because containers can change IP when they are recreated.
+
 **Amounts are compared after rounding** to the decimals of the target currency, because that is what the client
 receives. Equal amounts are ordered by provider name, so the same input always gives the same answer. Money is
 always `BigDecimal`.

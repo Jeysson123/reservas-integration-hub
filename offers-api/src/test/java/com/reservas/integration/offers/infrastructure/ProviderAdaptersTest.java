@@ -90,7 +90,7 @@ class ProviderAdaptersTest {
         Arguments.of("API1", API1, aResponse().withStatus(500), Reason.UNAVAILABLE),
         Arguments.of("API1", API1, aResponse().withStatus(401), Reason.UNAVAILABLE),
         Arguments.of("API1", API1, aResponse().withStatus(422), Reason.UNSUPPORTED_PAIR),
-        Arguments.of("API1", API1, json("{\"rate\":1}").withFixedDelay(1900), Reason.TIMEOUT),
+        Arguments.of("API1", API1, json("{\"rate\":1}").withFixedDelay(3500), Reason.TIMEOUT),
         Arguments.of(
             "API1",
             API1,
